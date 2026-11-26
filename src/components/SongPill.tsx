@@ -13,8 +13,20 @@ interface TrackData {
     durationMs: number;
 }
 
+// Shown when the Spotify API is unavailable (or returns nothing).
+const FALLBACK_TRACK: TrackData = {
+    isPlaying: true,
+    name: "Fighting!Durian",
+    artists: "HYUKOH",
+    albumArt: "https://image-cdn-ak.spotifycdn.com/image/ab67616d00001e023a2166c710b16c03de41570a",
+    trackUrl: "https://open.spotify.com/track/3lFGI08ZP04TsOrQfJyZ2D",
+    trackId: "3lFGI08ZP04TsOrQfJyZ2D",
+    progressMs: 0,
+    durationMs: 245868,
+};
+
 export default function SongPill() {
-    const [track, setTrack] = useState<TrackData | null>(null);
+    const [track, setTrack] = useState<TrackData>(FALLBACK_TRACK);
 
     useEffect(() => {
         async function updateStatus() {
@@ -35,22 +47,6 @@ export default function SongPill() {
         const intervalId = setInterval(updateStatus, POLL_MS);
         return () => clearInterval(intervalId);
     }, []);
-
-    if (!track) return (
-        <span style={{ ...styles.wrapper, cursor: "default", textDecoration: "none" }}>
-            {}
-            <span style={{
-                width: 26, height: 26, borderRadius: "50%",
-                background: "#f0ece6", flexShrink: 0,
-                display: "inline-flex", alignItems: "center", justifyContent: "center",
-                fontSize: 13, color: "#aa8866",
-            }}>♪</span>
-            <div style={styles.info}>
-                <span style={styles.name}>nothing atm</span>
-                <span style={styles.label}>⏸ spotify</span>
-            </div>
-        </span>
-    );
 
     return (
         <a

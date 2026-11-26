@@ -10,6 +10,13 @@ const FADE_IN_CSS = `
 
 const workExperiences = [
   {
+    company: 'Cohere',
+    role: 'intern of technical staff',
+    duration: 'incoming w27',
+    description: 'north agent harness',
+    image: '',
+  },
+  {
     company: 'Shopify',
     role: 'software engineer intern',
     duration: 'may 2026 - aug 2026',
@@ -18,7 +25,7 @@ const workExperiences = [
   },
   {
     company: 'RBC Borealis',
-    role: 'software developer intern',
+    role: 'software engineer intern',
     duration: 'may 2025 – apr 2025',
     description: 'enabling ai services & ml lifecycles through aws + azure',
     image: 'borealis.png',
@@ -109,7 +116,7 @@ function WorkRow({ company, role, duration, description, image, sectionRef, onHo
 
   const handleEnter = () => {
     setBg('rgba(0,0,0,0.04)');
-    if (rowRef.current && sectionRef.current) {
+    if (image && rowRef.current && sectionRef.current) {
       const rowRect = rowRef.current.getBoundingClientRect();
       const sectionRect = sectionRef.current.getBoundingClientRect();
       onHover({ image, top: rowRect.top - sectionRect.top + rowRect.height / 2 });
@@ -146,7 +153,7 @@ function ProjectRow({ name, role, description, link, image, sectionRef, onHover 
 
   const handleEnter = () => {
     setBg('rgba(0,0,0,0.04)');
-    if (rowRef.current && sectionRef.current) {
+    if (image && rowRef.current && sectionRef.current) {
       const rowRect = rowRef.current.getBoundingClientRect();
       const sectionRect = sectionRef.current.getBoundingClientRect();
       onHover({ image, top: rowRect.top - sectionRect.top + rowRect.height / 2 });
